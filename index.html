@@ -92,7 +92,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 <script>
 (() => {
   const C = { abete:'#123A2A', rosso:'#B3261E', lana:'#EFE3C8', oro:'#D9A441' };
-  const COLS = 56, ROWS = 66, RATIO = 0.78;            // maglia: punto più largo che alto
+  const COLS = 68, ROWS = 78, RATIO = 0.78;            // maglia: punto più largo che alto
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // motivo nordico 7×7
@@ -118,12 +118,12 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
     band(2); band(ROWS-11);
 
     // il titolo, rasterizzato in punti
-    const top = 14, h = ROWS-11-top-3;
+    const top = 16, h = ROWS-11-top-2;
     const S = 10, W = COLS*S, H = Math.round(h*S*RATIO);
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     const x = cv.getContext('2d');
     x.fillStyle = '#000'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-    const font = s => `italic 800 ${s}px Fraunces`;
+    const font = s => `900 ${s}px Fraunces`;
     let size = H*0.46; x.font = font(size);
     while (x.measureText('con noi').width > W*0.9) { size -= 2; x.font = font(size); }
     x.fillText('Dio è', W/2, H*0.46);
@@ -134,7 +134,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
       if (d[(py*W+px)*4+3] > 110) grid[top+r][c] = C.lana;
     }
     // una stella d'oro sopra il titolo
-    [[0,0],[-1,0],[1,0],[0,-1],[0,1]].forEach(([dc,dr]) => grid[top-1+dr+0][COLS/2+dc] = C.oro);
+    ['..X..','.XXX.','XXXXX','.X.X.'].forEach((row,r) => [...row].forEach((ch,i) => { if (ch==='X') grid[top-3+r][COLS/2-2+i] = C.oro; }));
     return grid;
   }
 
@@ -208,7 +208,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
     fctx.globalCompositeOperation = 'soft-light';
     const rad = Math.max(W,H)*0.55;
     const gr = fctx.createRadialGradient(gx*W, gy*H, 0, gx*W, gy*H, rad);
-    gr.addColorStop(0, 'rgba(255,138,61,.85)'); gr.addColorStop(.5, 'rgba(255,138,61,.25)'); gr.addColorStop(1, 'rgba(0,0,0,.55)');
+    gr.addColorStop(0, 'rgba(255,138,61,.85)'); gr.addColorStop(.5, 'rgba(255,138,61,.25)'); gr.addColorStop(1, 'rgba(0,0,0,.35)');
     fctx.fillStyle = gr; fctx.fillRect(0,0,W,H);
     fctx.globalCompositeOperation = 'source-over';
     if (!reduce || knitRow > 0) requestAnimationFrame(frame);
@@ -234,7 +234,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
   let grid;
   const go = () => { grid = buildPattern(); setup(grid); start = 0; requestAnimationFrame(frame); };
-  document.fonts.load('italic 800 40px Fraunces').then(go, go);
+  document.fonts.load('900 40px Fraunces').then(go, go);
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { setup(grid); knitRow = 0; requestAnimationFrame(frame); }, 200); });
 
   // uscita: alle 00:00 del 12 (ora italiana) il pulsante cambia
