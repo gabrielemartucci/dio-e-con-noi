@@ -97,7 +97,7 @@ body{color:var(--lana);font-family:Fraunces,Georgia,serif;font-variation-setting
 
   <footer class="end">
     <p class="date" id="date">12.12</p>
-    <p class="when" id="when">esce venerdì</p>
+    <p class="when" id="when">esce sabato</p>
     <a class="cta" id="cta" href="https://distrokid.com/spotify/auth/?action=hyperfollow&amp;artistNameShortcut=gabrielemartucci&amp;albumIdShortcut=dio--con-noi">
       <img src="media/cover.jpg" alt="">
       <span><b id="ctaLabel">salvala su Spotify</b><small id="ctaSub">il 12 la trovi già nella tua libreria</small></span>
@@ -204,7 +204,7 @@ body{color:var(--lana);font-family:Fraunces,Georgia,serif;font-variation-setting
       return;
     }
     const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
-    when.textContent = `esce venerdì, mancano ${d ? d + ' g ' : ''}${h} h ${String(m).padStart(2, '0')} min`;
+    when.textContent = `esce sabato, mancano ${d ? d + ' g ' : ''}${h} h ${String(m).padStart(2, '0')} min`;
     setTimeout(tick, 15000);
   })();
 })();
