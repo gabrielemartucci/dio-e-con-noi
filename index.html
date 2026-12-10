@@ -121,8 +121,8 @@ body{color:var(--lana);font-family:Fraunces,Georgia,serif;font-variation-setting
   function layThread(){
     vh = innerHeight;
     const W = stage.clientWidth, H = stage.scrollHeight, sTop = stage.getBoundingClientRect().top + scrollY;
-    const c = cover.getBoundingClientRect(), b = cta.getBoundingClientRect();
-    y0 = c.bottom + scrollY - sTop - 4; y1 = b.top + scrollY - sTop + 6;
+    const c = document.querySelector('.artist').getBoundingClientRect(), b = cta.getBoundingClientRect();
+    y0 = c.bottom + scrollY - sTop + 14; y1 = b.top + scrollY - sTop + 6;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.height = H + 'px';
     const n = 9, step = (y1 - y0) / n; let d = `M ${W/2} ${y0}`;
     for (let i = 0; i < n; i++){
